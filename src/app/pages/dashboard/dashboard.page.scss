@@ -1,0 +1,30 @@
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+
+  ion-card { margin: 0; }
+}
+
+.label {
+  font-size: 0.75rem;
+  color: var(--ion-color-medium);
+  margin: 0 0 4px;
+}
+
+.value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.positive { color: var(--ion-color-success); }
+.negative { color: var(--ion-color-danger); }
+.neutral  { color: var(--ion-color-primary); }
+
+ion-card-title { font-size: 1rem; }
+
+canvas {
+  max-height: 220px !important;
+}

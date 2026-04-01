@@ -1,0 +1,65 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Dashboard</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Cards de resumo -->
+  <div class="summary-grid">
+    <ion-card>
+      <ion-card-content>
+        <p class="label">Saldo</p>
+        <p [class]="saldo >= 0 ? 'positive' : 'negative'" class="value">
+          R$ {{ saldo | number:'1.2-2' }}
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-content>
+        <p class="label">Receitas</p>
+        <p class="positive value">R$ {{ totalReceitas | number:'1.2-2' }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-content>
+        <p class="label">Despesas</p>
+        <p class="negative value">R$ {{ totalDespesas | number:'1.2-2' }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card>
+      <ion-card-content>
+        <p class="label">Transações</p>
+        <p class="value neutral">{{ transactions.length }}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Gráfico de pizza -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Despesas por Categoria</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <canvas #pieCanvas></canvas>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Gráfico de barras -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Receitas x Despesas por Mês</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <canvas #barCanvas></canvas>
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>

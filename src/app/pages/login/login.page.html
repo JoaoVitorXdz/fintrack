@@ -1,0 +1,45 @@
+<ion-content class="ion-padding">
+  <div class="login-container">
+
+    <div class="logo-area">
+      <h1>FinTrack</h1>
+      <p>Controle suas finanças</p>
+    </div>
+
+    <ion-card>
+      <ion-card-content>
+
+        <ion-item>
+          <ion-label position="floating">E-mail</ion-label>
+          <ion-input
+            type="email"
+            [(ngModel)]="email"
+            placeholder="seu@email.com">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Senha</ion-label>
+          <ion-input
+            type="password"
+            [(ngModel)]="password"
+            placeholder="••••••••">
+          </ion-input>
+        </ion-item>
+
+        <div class="ion-padding-top">
+          <ion-button expand="block" (click)="login()" [disabled]="loading">
+            <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+            <span *ngIf="!loading">Entrar</span>
+          </ion-button>
+        </div>
+
+        <div class="ion-text-center ion-padding-top">
+          <p>Não tem conta? <a routerLink="/register">Cadastre-se</a></p>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+</ion-content>

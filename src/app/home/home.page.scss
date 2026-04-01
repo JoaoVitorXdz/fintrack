@@ -1,0 +1,29 @@
+.summary-cards {
+  .balance-card {
+    h2 { font-size: 2rem; font-weight: 700; margin: 4px 0 0; }
+  }
+
+  .two-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .label {
+    font-size: 0.8rem;
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}
+
+.positive { color: var(--ion-color-success); }
+.negative { color: var(--ion-color-danger); }
+
+h3 {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+canvas {
+  max-height: 250px !important;
+}

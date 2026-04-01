@@ -1,0 +1,62 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nova Transação</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-segment [(ngModel)]="type" (ionChange)="category = ''">
+    <ion-segment-button value="despesa">
+      <ion-label>Despesa</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="receita">
+      <ion-label>Receita</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <ion-card style="margin-top: 16px">
+    <ion-card-content>
+
+      <ion-item>
+        <ion-label position="floating">Descrição</ion-label>
+        <ion-input type="text" [(ngModel)]="description" placeholder="Ex: Almoço"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Valor (R$)</ion-label>
+        <ion-input type="number" [(ngModel)]="amount" placeholder="0,00"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Categoria</ion-label>
+        <ion-select [(ngModel)]="category" placeholder="Selecione">
+          <ion-select-option *ngFor="let cat of currentCategories" [value]="cat">
+            {{ cat }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-label position="floating">Data</ion-label>
+        <ion-input type="date" [(ngModel)]="date"></ion-input>
+      </ion-item>
+
+      <div class="ion-padding-top">
+        <ion-button
+          expand="block"
+          [color]="type === 'receita' ? 'success' : 'danger'"
+          (click)="save()"
+          [disabled]="loading">
+          <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+          <span *ngIf="!loading">Salvar Transação</span>
+        </ion-button>
+      </div>
+
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
